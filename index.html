@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kothwal Vaishnavi | Nutrition & Dietitian</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-color: #121212;
+  --text-color: #FFFFFF;
+  --secondary-text: #B0B0B0;
+  --accent1: #4CAF50;
+  --accent2: #FF9800;
+  --button-color: #25D366;
+  --card-bg: #1E1E1E;
+}
+body.light-mode {
+  --bg-color: #FAFAFA;
+  --text-color: #1E1E1E;
+  --secondary-text: #555555;
+  --card-bg: #FFFFFF;
+  --button-color: #25D366;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  transition: background-color 0.4s, color 0.4s;
+}
+a { text-decoration: none; }
+
+.toggle-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--accent1);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  z-index: 100;
+  transition: background 0.3s;
+}
+.toggle-btn:hover { background: var(--accent2); }
+
+header {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+header h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3rem;
+  margin-bottom: 15px;
+  animation: fadeInDown 1s ease forwards;
+}
+header p {
+  font-size: 1.2rem;
+  animation: fadeInUp 1s ease forwards;
+}
+.btn-whatsapp {
+  display: inline-block;
+  background-color: var(--button-color);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: bold;
+  margin-top: 25px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: fadeInUp 1.5s ease forwards;
+}
+.btn-whatsapp:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 20px rgba(37,211,102,0.6);
+}
+
+@keyframes fadeInDown {0%{opacity:0;transform:translateY(-20px);}100%{opacity:1;transform:translateY(0);}}
+@keyframes fadeInUp {0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+
+.float-icon {
+  position: absolute;
+  width: 50px;
+  opacity: 0.2;
+  animation: floatAnim 10s linear infinite;
+}
+@keyframes floatAnim {
+  0% { transform: translateY(0) rotate(0deg);}
+  50% { transform: translateY(-20px) rotate(180deg);}
+  100% { transform: translateY(0) rotate(360deg);}
+}
+
+section {
+  padding: 80px 20px;
+  max-width: 1100px;
+  margin: auto;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+section.visible {opacity:1; transform: translateY(0);}
+
+h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.5rem;
+  color: var(--accent2);
+  margin-bottom: 40px;
+  text-align: center;
+  position: relative;
+}
+h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--accent1);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+.card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 40px 30px;
+  flex: 1 1 280px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s, color 0.3s;
+}
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(255,152,0,0.5);
+  background: linear-gradient(135deg, var(--accent1), var(--accent2));
+  color: #fff;
+}
+.card h3 { color: var(--accent2); margin-bottom: 15px; font-size: 1.5rem;}
+.card p { color: var(--secondary-text); font-size: 1rem;}
+
+footer {
+  text-align:center;
+  padding:25px;
+  background-color:var(--card-bg);
+  color:var(--secondary-text);
+  transition: background 0.4s, color 0.4s;
+}
+
+@media (max-width: 768px){
+  header h1{font-size:2.2rem;}
+  h2{font-size:2rem;}
+  .card{padding:30px 20px;}
+}
+
+.header-logo {
+  display:flex; align-items:center; justify-content:center; gap:15px; margin-bottom:20px;
+}
+.header-logo div{
+  width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg,#4CAF50,#FF9800);
+  display:flex; align-items:center; justify-content:center; font-family:'Montserrat',sans-serif;
+  font-weight:bold; font-size:1.5rem; color:#fff; box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+.header-gradient {
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  background: linear-gradient(270deg, #FF9800, #4CAF50, #1E88E5, #FF9800);
+  background-size:800% 800%; mix-blend-mode: overlay; animation: gradientBG 15s ease infinite; pointer-events:none;
+}
+@keyframes gradientBG {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+</style>
+</head>
+<body>
+
+<div class="toggle-btn" onclick="toggleMode()">Switch Mode</div>
+
+<!-- Floating icons -->
+<img src="https://img.icons8.com/color/48/apple.png" class="float-icon" style="top:50px;left:10%;animation-duration:12s;">
+<img src="https://img.icons8.com/color/48/leaf.png" class="float-icon" style="top:150px;left:80%;animation-duration:15s;">
+<img src="https://img.icons8.com/color/48/carrot.png" class="float-icon" style="top:300px;left:40%;animation-duration:10s;">
+
+<header>
+  <div class="header-logo">
+    <div>KV</div>
+    <h1>Kothwal Vaishnavi</h1>
+  </div>
+  <p>Personalized Nutrition & Diet Guidance for a Healthier Life</p>
+  <a href="https://wa.me/918008549149" target="_blank" class="btn-whatsapp">Chat on WhatsApp</a>
+  <div class="header-gradient"></div>
+</header>
+
+<section class="about">
+  <h2>About Me</h2>
+  <div class="cards-container">
+    <div class="card">
+      <p>Hello! I'm Kothwal Vaishnavi, a certified dietitian providing personalized nutrition and wellness guidance. My mission is to help you achieve your health goals through sustainable and balanced eating habits.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services">
+  <h2>Services</h2>
+  <div class="cards-container">
+    <div class="card"><img src="https://img.icons8.com/color/48/meal.png"><h3>Personalized Diet Plans</h3><p>Custom meal plans tailored to your goals, lifestyle, and preferences.</p></div>
+    <div class="card"><img src="https://img.icons8.com/color/48/sugar-cubes.png"><h3>Diabetes Diet</h3><p>Balanced nutrition for blood sugar control, preventing spikes, and supporting overall health.</p></div>
+    <div class="card"><img src="https://img.icons8.com/color/48/thyroid.png"><h3>Thyroid Diet</h3><p>Specialized diets for hypothyroidism or hyperthyroidism, ensuring proper nutrient intake.</p></div>
+    <div class="card"><img src="https://img.icons8.com/color/48/scale.png"><h3>Weight Loss</h3><p>Structured calorie-conscious plans with nutritious foods to achieve sustainable weight loss.</p></div>
+    <div class="card"><img src="https://img.icons8.com/color/48/dumbbell.png"><h3>Weight Gain / Muscle Gain</h3><p>High-protein, nutrient-rich plans to support healthy weight and muscle mass increase.</p></div>
+    <div class="card"><img src="https://img.icons8.com/color/48/fertility.png"><h3>PCOS Diet</h3><p>Nutrition guidance to help manage hormonal balance, insulin resistance, and overall wellbeing.</p></div>
+    <div class="card"><img src="https://img.icons8.com/color/48/heart-health.png"><h3>Heart Health / Cholesterol</h3><p>Diets designed to lower cholesterol, improve heart health, and prevent cardiovascular diseases.</p></div>
+    <div class="card"><img src="https://img.icons8.com/color/48/immune-system.png"><h3>Detox & Immunity Boost</h3><p>Nutrition plans to cleanse the body, boost immunity, and enhance overall wellness.</p></div>
+  </div>
+</section>
+
+<section class="registration">
+  <h2>Register for Consultation</h2>
+  <div class="cards-container">
+    <div class="card">
+      <form id="waForm" style="display:flex; flex-direction:column; gap:15px;">
+        <input type="text" name="name" placeholder="Full Name" required style="padding:12px; border-radius:8px; border:1px solid #ccc;">
+        <input type="tel" name="phone" placeholder="Phone Number" required style="padding:12px; border-radius:8px; border:1px solid #ccc;">
+        <select name="gender" required style="padding:12px; border-radius:8px; border:1px solid #ccc;">
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+        <select name="goal" required style="padding:12px; border-radius:8px; border:1px solid #ccc;">
+          <option value="">Looking For</option>
+          <option value="Weight Loss">Weight Loss</option>
+          <option value="Weight Gain">Weight Gain</option>
+          <option value="Diabetes Management">Diabetes Management</option>
+          <option value="Thyroid">Thyroid</option>
+          <option value="PCOS">PCOS</option>
+          <option value="Heart Health">Heart Health</option>
+          <option value="Detox & Immunity">Detox & Immunity</option>
+        </select>
+        <button type="submit" style="padding:15px; border:none; border-radius:50px; background-color:#25D366; color:white; font-weight:bold; cursor:pointer;">Register Now</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <h2>Contact Me</h2>
+  <div class="cards-container">
+    <div class="card">
+      <p>Book your consultation directly via WhatsApp:</p>
+      <a href="https://wa.me/918008549149" target="_blank" class="btn-whatsapp">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Kothwal Vaishnavi | Nutrition & Dietitian | Contact: +91 8008549149</p>
+</footer>
+
+<script>
+function toggleMode(){document.body.classList.toggle('light-mode');}
+
+// Scroll animations
+const sections = document.querySelectorAll('section');
+function checkSections(){
+  const triggerBottom = window.innerHeight * 0.85;
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top;
+    if(sectionTop < triggerBottom){section.classList.add('visible');}
+  });
+}
+window.addEventListener('scroll', checkSections);
+window.addEventListener('load', checkSections);
+
+// WhatsApp form submission
+document.getElementById('waForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const form = e.target;
+  const name = form.name.value;
+  const phone = form.phone.value;
+  const gender = form.gender.value;
+  const goal = form.goal.value;
+
+  const message = `Hi, I am ${name} (${gender}). My phone number is ${phone}. I am looking for: ${goal}.`;
+  const waUrl = `https://wa.me/918008549149?text=${encodeURIComponent(message)}`;
+  window.open(waUrl, '_blank');
+});
+</script>
+
+</body>
+</html>
